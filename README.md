@@ -17,13 +17,18 @@
 | `engine.js` | 날짜 계산 엔진 + `.ics` 생성 (의존성 없음, 브라우저/Node 공용) |
 | `app.js` | 입력·표시·타임라인 렌더·파일 내보내기·체크리스트 저장 |
 | `styles.css` | 디자인 (다크 모드 포함, 390px 모바일 대응) |
+| `robots.txt`, `sitemap.xml`, `site.webmanifest`, `favicon.svg`, `og-cover.png` | 검색·설치·미리보기용 부속 파일 |
+
+계산·포맷 검증에 쓰는 테스트 도구는 저장소에 올리지 않고 로컬 작업 폴더(`prototypes/webtool-09/`)에만 둡니다.
+
+| 로컬 파일 | 역할 |
+| --- | --- |
 | `tests/engine.test.js` | 엔진 자동 테스트 164건 |
 | `tests/expected-values.md` | 비칸테 교차 검증용 대표 시나리오 5건 기대값 |
 | `tools/run-tests-quickjs.py` | Node 없는 환경용 quickjs 테스트 러너 |
 | `tools/ui-smoke.py` | DOM 스텁 화면 스모크 테스트 |
 | `tools/cross-check.py` | 파이썬 독립 산식 대조 3,000건 + `.ics` 구조 검증 |
 | `tools/make-og.py` | OG 미리보기 이미지 생성 |
-| `robots.txt`, `sitemap.xml`, `site.webmanifest`, `favicon.svg` | 검색·설치용 부속 파일 |
 
 ## 계산 규칙
 
