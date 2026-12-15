@@ -1,0 +1,14 @@
+{
+  "name": "전세플랜 — 전세 계약 D-day 플래너",
+  "short_name": "전세플랜",
+  "description": "전세 계약의 대항력·확정일자·보증보험 1/2·만기 2개월 전 통지·해지 +3개월 날짜를 계산합니다.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#2c4a6e",
+  "lang": "ko-KR",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

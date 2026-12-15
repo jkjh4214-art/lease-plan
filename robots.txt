@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jkjh4214-art.github.io/lease-plan/sitemap.xml

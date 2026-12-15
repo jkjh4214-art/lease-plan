@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>전세 계약 D-day 계산기 — 전입신고·확정일자·대항력·보증보험·갱신 통지 날짜 | 전세플랜</title>
+<meta name="description" content="전세 계약일·잔금일·만기일을 넣으면 대항력 발생일(익일 0시), 우선변제권, 전세보증보험 신청 마감(계약기간 1/2), 묵시적 갱신·계약갱신요구 통지 마감(만기 2개월 전), 해지 효력(+3개월)을 한 타임라인으로 계산합니다. 주요 일정은 휴대폰 캘린더(.ics)로 한 번에 저장. 회원가입 없이 브라우저에서만 계산합니다.">
+<meta name="keywords" content="전세 D-day, 전입신고 확정일자, 대항력 발생일, 우선변제권, 묵시적 갱신, 계약갱신요구권, 만기 2개월 전 통지, 전세보증보험 가입시기, HUG 전세반환보증, 보증금 반환, 잔금일 근저당, 이사 체크리스트, 전세 계약 만기 계산, 전세플랜">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="tldR3Ye_xc5_NdtmMdgGuYQ8KIDD53MluiDKv1t4-3Y">
+<meta name="naver-site-verification" content="cfa4a30b9a286ac59415d08c323de349792c9cec">
+<meta name="author" content="LeasePlan">
+<meta name="theme-color" content="#2c4a6e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1218" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://jkjh4214-art.github.io/lease-plan/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="styles.css?v=20261215a">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="전세플랜 LeasePlan">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="전세 계약, 언제까지 전입신고·확정일자를 해야 하나? — 전세플랜">
+<meta property="og:description" content="계약일·잔금일·만기일만 넣으면 대항력(익일 0시)·우선변제권·보증보험 1/2 마감·만기 2개월 전 통지 마감·해지 +3개월 효력일까지 D-day 타임라인과 캘린더(.ics)로 정리합니다.">
+<meta property="og:url" content="https://jkjh4214-art.github.io/lease-plan/">
+<meta property="og:image" content="https://jkjh4214-art.github.io/lease-plan/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="전세플랜 — 전세 계약 D-day 플래너">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="전세 계약 D-day 플래너 — 전세플랜">
+<meta name="twitter:description" content="대항력·확정일자·보증보험 1/2·만기 2개월 전 통지·해지 +3개월까지 한 번에 계산하고 캘린더로 저장.">
+<meta name="twitter:image" content="https://jkjh4214-art.github.io/lease-plan/og-cover.png">
+
+<!-- GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3ELPQWRYY4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-3ELPQWRYY4');
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "전세플랜 — 전세 계약 D-day 플래너",
+  "alternateName": "LeasePlan Korea jeonse contract D-day planner",
+  "url": "https://jkjh4214-art.github.io/lease-plan/",
+  "applicationCategory": "UtilitiesApplication",
+  "applicationSubCategory": "Date and deadline calculator",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "전세 계약의 전 생애주기 날짜를 계산하는 무료 웹 도구. 대항력 발생일, 우선변제권, 전세보증보험 신청 마감, 묵시적 갱신·계약갱신요구 통지 마감, 해지 효력 발생일을 D-day 타임라인으로 보여주고 .ics 캘린더로 내려받게 합니다.",
+  "featureList": [
+    "대항력 발생일(주택 인도·전입신고 다음 날 0시) 계산",
+    "확정일자 시점에 따른 우선변제권 발생일 구분",
+    "전세보증보험 신청 마감(계약기간 1/2 경과 전)과 2주 전 권장일",
+    "만기 6개월 전~2개월 전 갱신 통지 기간과 도달 기준 마감일",
+    "묵시적 갱신 후 중도해지 통지 +3개월 효력 발생일",
+    "월말·윤년·2월 보정 역월 계산",
+    "종일 일정(VALUE=DATE) 표준 .ics 캘린더 일괄 내보내기",
+    "잔금일 근저당·확정일자 누락 등 위험 경고"
+  ],
+  "publisher": { "@type": "Organization", "name": "LeasePlan" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "대항력은 언제 생기나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "주택을 인도받고(열쇠를 넘겨받아 실제로 점유) 전입신고를 마치면 그 다음 날 0시부터 대항력이 생깁니다(주택임대차보호법 제3조 제1항, 대법원 99다9981). 예를 들어 12월 20일에 입주와 전입신고를 함께 했다면 12월 21일 0시가 대항력 발생 시점입니다. 같은 날 근저당권이 등기되면 임차인보다 근저당권자가 앞서므로, 잔금일 당일 근저당 설정 금지 특약을 넣고 잔금 직전 등기부등본을 다시 확인해야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "확정일자는 언제 받아야 유리한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "입주·전입신고일과 같거나 그 이전에 받는 것이 가장 좋습니다. 그렇게 하면 우선변제권이 대항력과 같은 시점인 '입주·전입신고 다음 날 0시'에 생깁니다(대법원 97다22393, 98다46938). 전입신고 뒤에 늦게 받으면 우선변제권은 확정일자를 받은 날부터 생기므로, 그사이 설정된 근저당보다 배당 순위가 뒤질 수 있습니다. 확정일자가 없으면 대항력만 있고 우선변제권은 생기지 않습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "만기 2개월 전 통지는 언제까지 보내야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "만기일에서 같은 날짜로 2개월을 역산한 날(그 달에 같은 날짜가 없으면 말일)까지 상대방에게 도달해야 합니다. 예를 들어 만기가 2027년 3월 31일이면 2027년 1월 31일, 4월 30일이면 2월 28일(윤년 2월 29일), 8월 31일이면 6월 30일까지입니다. 보낸 날이 아니라 도달한 날 기준이므로 내용증명·문자는 1~2주 여유를 두고 보내세요. 임대인은 만기 6개월 전부터 2개월 전까지, 임차인은 2개월 전까지 통지해야 하며, 어느 쪽도 통지하지 않으면 같은 조건으로 2년 묵시적 갱신됩니다(제6조)." }
+    },
+    {
+      "@type": "Question",
+      "name": "묵시적 갱신 뒤에 해지하면 언제 계약이 끝나나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "묵시적 갱신된 계약은 임차인이 언제든 해지 통지를 할 수 있고, 임대인이 통지를 받은 날부터 3개월이 지나면 효력이 생깁니다(제6조의2 제2항). 초일불산입 원칙에 따라 도달일 다음 날부터 3개월을 세고, 그 3개월이 끝나는 날 24시에 계약이 종료되어 다음 날 0시에 효력이 발생합니다. 예를 들어 11월 30일에 도달했다면 기간 만료는 2월 말일(윤년 2월 29일) 24시, 효력 발생은 3월 1일입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "전세보증보험은 언제까지 가입해야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "HUG 전세반환보증은 신규 계약이면 전세계약서상 잔금지급일과 전입신고일 중 늦은 날부터 전세계약기간의 1/2이 지나기 전까지 신청해야 합니다. 2년 계약이면 입주 뒤 1년이 되는 날 전날까지입니다. 갱신 계약은 갱신된 계약기간의 1/2 경과 전까지입니다. 심사·서류 준비 기간을 고려해 마감 2주 전에는 신청하는 것이 안전합니다. HF 일반전세지킴보증은 전세자금보증 이용자만, SGI 전세금보장신용보험은 24개월 초과 계약이면 12개월 안에 신청합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "2026년 10월 30일부터 HUG 제도가 바뀌었나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 2026년 10월 30일 보증 신청분부터 상품명이 '전세보증금반환보증'에서 '전세반환보증'으로 바뀌고, 잔금 전에 보증 가입 가능 여부를 미리 심사하는 사전한도심사가 도입됐습니다. 사전한도심사는 전세계약 체결일부터 계약시작일 14일 전까지 안심전세앱에서 신청합니다. 보증금 일부만 보증하던 방식도 한도 안에서 전세보증금 전액을 보증하는 방식으로 바뀌었습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "만기 6개월 전과 2개월 전은 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "민법 제157조(초일불산입)와 제160조(역에 의한 계산)에 따라 만기일에서 같은 날짜로 6개월·2개월을 역산하고, 해당 월에 같은 날짜가 없으면 그 달 말일로 맞춥니다. 만기 8월 31일이면 6개월 전은 2월 28일(윤년 2월 29일), 2개월 전은 6월 30일입니다. 통지는 발송일이 아니라 상대방에게 도달한 때 효력이 생기므로 도달 기준으로 계산해야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "계약갱신요구권은 언제까지 행사해야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "임대인의 갱신거절 통지 기간과 같은 만기 6개월 전부터 2개월 전까지입니다(제6조의3 제1항). 이 기간 안에 갱신을 요구하면 임대인은 정당한 사유 없이 거절할 수 없고, 갱신되는 계약기간은 2년입니다. 갱신요구권은 1회만 쓸 수 있으며, 차임·보증금은 제7조의 범위에서 조정될 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "전입신고를 늦게 하면 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "대항력은 주택 인도와 전입신고 중 늦은 날의 다음 날 0시에 생기므로, 전입신고가 늦으면 그만큼 보호도 늦어집니다. HUG 보증보험 신청 기한도 잔금일과 전입신고일 중 늦은 날부터 세므로 함께 늦어집니다. 잔금일에 바로 전입신고와 확정일자를 함께 처리하는 것이 가장 안전합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 날짜가 저장되거나 전송되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "저장되지 않습니다. 모든 계산은 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다. 이름·주민등록번호·주소는 받지 않으며, 조건 링크에는 날짜와 숫자만 담깁니다. 체크리스트 표시만 기기(브라우저 저장소)에 남고, 익명 방문 통계(GA4)만 집계합니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="brand"><span class="dot" aria-hidden="true">전</span> 전세플랜 <span class="brand-en">LeasePlan</span></div>
+    <h1>전세 계약,<br class="nobr"> 전입신고·확정일자를<br class="nobr"> 언제까지 해야 할까?</h1>
+    <p class="lead">계약일·잔금일·만기일만 넣으면 <strong>대항력 발생일(익일 0시)</strong>, <strong>우선변제권</strong>, <strong>전세보증보험 1/2 마감</strong>, <strong>만기 2개월 전 통지 마감</strong>, <strong>해지 +3개월 효력일</strong>까지 한 줄 타임라인으로 정리합니다. 캘린더 파일(.ics)로 한 번에 저장하세요.</p>
+    <ul class="hero-facts">
+      <li><b>익일 0시</b><span>대항력이 생기는 시점</span></li>
+      <li><b>만기 2개월</b><span>갱신 통지 마감(도달)</span></li>
+      <li><b>+3개월</b><span>묵시적 갱신 후 해지 효력</span></li>
+    </ul>
+  </header>
+
+  <main>
+
+    <!-- 1. 입력 -->
+    <section class="panel" id="sec-input">
+      <div class="panel-head">
+        <span class="step">1</span>
+        <h2>내 전세 계약 날짜</h2>
+        <span class="asof" id="today-badge">오늘 기준</span>
+      </div>
+      <div class="quick" style="margin:-6px 0 16px">
+        <button type="button" id="btn-example">예시 값 채우기</button>
+        <button type="button" id="btn-clear">입력 비우기</button>
+      </div>
+
+      <div class="field three">
+        <div>
+          <label class="field-label" for="contract">계약 체결일</label>
+          <input id="contract" type="date" autocomplete="off">
+        </div>
+        <div>
+          <label class="field-label" for="balance">잔금·입주일</label>
+          <input id="balance" type="date" autocomplete="off">
+        </div>
+        <div>
+          <label class="field-label" for="movein">전입신고일</label>
+          <input id="movein" type="date" autocomplete="off">
+          <p class="hint tiny">비워 두면 잔금일과 같은 날로 봅니다.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="fixed">확정일자 받은 날</label>
+        <div class="amount-row">
+          <input id="fixed" type="date" autocomplete="off">
+          <div class="quick" role="group" aria-label="확정일자 빠른 선택">
+            <button type="button" id="fixed-same">잔금일과 같은 날</button>
+            <button type="button" id="fixed-none">아직 안 받음</button>
+          </div>
+        </div>
+        <p class="hint">입주·전입신고일과 <b>같거나 이전</b>에 받으면 우선변제권이 대항력과 같은 시점(익일 0시)에 생깁니다. <b>이후</b>에 받으면 확정일자 받은 날부터 생깁니다.</p>
+      </div>
+
+      <div class="split-head" style="margin-top:22px">
+        <h3>계약 만기</h3>
+        <span class="tag" id="end-tag">직접 입력</span>
+      </div>
+      <div class="field">
+        <label class="field-label" for="end-mode">만기 정하는 방법</label>
+        <select id="end-mode">
+          <option value="date" selected>만기일을 직접 입력</option>
+          <option value="term">잔금일 + 계약기간으로 계산</option>
+        </select>
+      </div>
+      <div class="field" id="end-date-field">
+        <label class="field-label" for="end-date">계약 만기일 (마지막 날)</label>
+        <input id="end-date" type="date" autocomplete="off">
+        <p class="hint">계약서에 적힌 만기일(전세계약 기간의 마지막 날)을 넣으세요. 보통 “2년” 계약이면 잔금일 2년 뒤의 <b>전날</b>입니다.</p>
+      </div>
+      <div class="field hidden" id="term-field">
+        <label class="field-label" for="term-years">계약기간</label>
+        <select id="term-years">
+          <option value="1">1년</option>
+          <option value="2" selected>2년 (주택임대차 최단기간)</option>
+          <option value="3">3년</option>
+          <option value="4">4년</option>
+        </select>
+        <p class="hint" id="term-hint">잔금일부터 기간을 더해 만기일을 계산합니다(초일 포함 관행: 잔금일 + 기간 − 1일).</p>
+      </div>
+
+      <div class="field two" style="margin-top:18px">
+        <div>
+          <label class="field-label" for="deposit">전세보증금 (만원, 선택)</label>
+          <input id="deposit" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 30000">
+        </div>
+        <div>
+          <label class="field-label" for="guarantee">전세보증보험</label>
+          <select id="guarantee">
+            <option value="none" selected>가입하지 않음 / 아직 미정</option>
+            <option value="planned">가입 예정 (HUG·HF·SGI)</option>
+            <option value="joined">이미 가입 완료</option>
+          </select>
+        </div>
+      </div>
+      <p class="hint">보증금은 표시용입니다. 보증보험을 ‘가입 예정’으로 두면 신청 마감(계약기간 1/2)과 2주 전 권장일을 타임라인에 넣습니다.</p>
+
+      <details class="calc-basis">
+        <summary>묵시적 갱신 후 중도해지 한다면 (선택)</summary>
+        <p class="hint" style="margin-top:10px">갱신된 계약을 중간에 끝내려면 임대인에게 해지 통지를 하고, <b>통지를 받은 날부터 3개월</b>이 지나면 효력이 생깁니다. 통지가 도달한 날을 넣으면 효력 발생일을 계산합니다.</p>
+        <div class="field" style="margin-top:12px">
+          <label class="field-label" for="notice">해지 통지 도달일</label>
+          <input id="notice" type="date" autocomplete="off">
+        </div>
+      </details>
+
+      <div class="field" style="margin-top:18px">
+        <label class="field-label" for="today">기준일 (D-day 계산 기준)</label>
+        <input id="today" type="date" autocomplete="off">
+        <p class="hint">기본값은 오늘입니다. 다른 날 기준으로 미리 보려면 바꿔 보세요.</p>
+      </div>
+
+      <div class="callout" id="input-error" hidden></div>
+    </section>
+
+    <!-- 2. 요약 -->
+    <section class="panel result" id="sec-result">
+      <div class="panel-head">
+        <span class="step">2</span>
+        <h2>가장 가까운 일정</h2>
+        <span class="asof" id="result-asof">-</span>
+      </div>
+
+      <div class="rec" id="next-box">
+        <span class="rec-tag" id="next-tag">다음 일정</span>
+        <h3 id="next-title">날짜를 입력하면 D-day를 계산합니다</h3>
+        <p id="next-text">계약일·잔금일·만기일을 넣으면 여기에 가장 가까운 마감과 남은 일수가 표시됩니다.</p>
+        <small id="next-foot"></small>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi main">
+          <span class="kpi-label">대항력 발생</span>
+          <span class="kpi-value" id="kpi-possession">-</span>
+          <span class="kpi-foot" id="kpi-possession-foot">인도·전입신고 다음 날 0시</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">우선변제권 발생</span>
+          <span class="kpi-value" id="kpi-priority">-</span>
+          <span class="kpi-foot" id="kpi-priority-foot">확정일자 + 대항요건</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">갱신 통지 마감</span>
+          <span class="kpi-value" id="kpi-notice">-</span>
+          <span class="kpi-foot">만기 2개월 전 도달</span>
+        </div>
+        <div class="kpi gain">
+          <span class="kpi-label">보증보험 신청 마감</span>
+          <span class="kpi-value" id="kpi-guarantee">-</span>
+          <span class="kpi-foot" id="kpi-guarantee-foot">계약기간 1/2 경과 전</span>
+        </div>
+      </div>
+
+      <div class="warn-list" id="warn-list"></div>
+    </section>
+
+    <!-- 3. 타임라인 -->
+    <section class="panel" id="sec-timeline">
+      <div class="panel-head">
+        <span class="step">3</span>
+        <h2>전 생애주기 D-day 타임라인</h2>
+        <span class="asof" id="timeline-asof">계약 전 → 만기</span>
+      </div>
+      <div class="share-btns" style="margin-bottom:14px">
+        <button type="button" class="btn primary" id="btn-ics">캘린더에 저장 (.ics)</button>
+        <button type="button" class="btn" id="btn-copy">요약 복사</button>
+        <button type="button" class="btn" id="btn-link">조건 링크 복사</button>
+      </div>
+      <p class="hint" id="ics-msg">.ics 파일을 열면 휴대폰·PC 캘린더에 종일 일정으로 들어갑니다. 마감일에는 7일 전·1일 전 알림이 함께 저장됩니다. 날짜만 담기고 이름·주소는 담기지 않습니다.</p>
+
+      <ol class="timeline" id="timeline"></ol>
+      <p class="table-note">상태 배지: <b>지남</b> = 이미 지난 일정 · <b>오늘</b> · <b>임박</b> = 14일 이내 · <b>예정</b>. D-day는 기준일(오늘)로 계산합니다.</p>
+    </section>
+
+    <!-- 4. 체크리스트 -->
+    <section class="panel" id="sec-check">
+      <div class="panel-head">
+        <span class="step">4</span>
+        <h2>구간별 체크리스트</h2>
+        <span class="asof">눌러서 체크</span>
+      </div>
+
+      <div class="check-grid">
+        <div class="check-card">
+          <span class="ch-tag">계약 전·계약일</span>
+          <b>돈을 보내기 전에 확인</b>
+          <ul class="checks" data-group="before">
+            <li><label><input type="checkbox" data-key="b1"><span>등기부등본 <b>갑구</b>(소유자·가압류·신탁)와 <b>을구</b>(근저당) 확인 — 계약일과 잔금일 두 번</span></label></li>
+            <li><label><input type="checkbox" data-key="b2"><span>임대인의 <b>납세증명서</b>·미납국세 열람 동의(제3조의7)</span></label></li>
+            <li><label><input type="checkbox" data-key="b3"><span><b>전입세대열람</b>으로 다른 세대·선순위 임차보증금 확인</span></label></li>
+            <li><label><input type="checkbox" data-key="b4"><span>계약서에 <b>잔금일 당일 근저당·가압류 등기 금지</b> 특약</span></label></li>
+            <li><label><input type="checkbox" data-key="b5"><span>보증보험 <b>가입 거절 시 계약 해제·계약금 반환</b> 특약</span></label></li>
+            <li><label><input type="checkbox" data-key="b6"><span>관리비·수도·가스 정산 기준일과 원상복구 범위 명시</span></label></li>
+          </ul>
+        </div>
+
+        <div class="check-card">
+          <span class="ch-tag">잔금일</span>
+          <b>열쇠를 받는 날</b>
+          <ul class="checks" data-group="balance">
+            <li><label><input type="checkbox" data-key="s1"><span>잔금 <b>직전</b> 등기부등본 재확인(새 근저당·가압류 없음)</span></label></li>
+            <li><label><input type="checkbox" data-key="s2"><span>잔금과 <b>동시에</b> 열쇠·비밀번호 인도(점유 이전)</span></label></li>
+            <li><label><input type="checkbox" data-key="s3"><span>계약서 원본·영수증·이사 전 사진(하자) 확보</span></label></li>
+            <li><label><input type="checkbox" data-key="s4"><span>HUG <b>사전한도심사</b> 결과(가입 가능) 확인</span></label></li>
+          </ul>
+        </div>
+
+        <div class="check-card">
+          <span class="ch-tag">입주 직후</span>
+          <b>보호를 거는 날</b>
+          <ul class="checks" data-group="after">
+            <li><label><input type="checkbox" data-key="a1"><span><b>전입신고</b> (정부24·주민센터) — 대항력의 출발점</span></label></li>
+            <li><label><input type="checkbox" data-key="a2"><span>계약서에 <b>확정일자</b> (주민센터·등기소·공증인)</span></label></li>
+            <li><label><input type="checkbox" data-key="a3"><span>전입세대열람으로 전입 반영 확인</span></label></li>
+            <li><label><input type="checkbox" data-key="a4"><span>전세보증보험 <b>본심사</b> 신청(마감 2주 전 권장)</span></label></li>
+            <li><label><input type="checkbox" data-key="a5"><span>주민등록·자동차·각종 고지서 주소 이전</span></label></li>
+          </ul>
+        </div>
+
+        <div class="check-card">
+          <span class="ch-tag">만기 6~2개월 전</span>
+          <b>계약을 이어갈지 정하는 날</b>
+          <ul class="checks" data-group="renew">
+            <li><label><input type="checkbox" data-key="r1"><span>이사·갱신 결정, 시세·주변 전세가 확인</span></label></li>
+            <li><label><input type="checkbox" data-key="r2"><span>갱신요구권(1회, 2년) 행사 여부 결정</span></label></li>
+            <li><label><input type="checkbox" data-key="r3"><span>통지는 <b>도달</b> 기준 — 만기 2개월 전 마감일 확인</span></label></li>
+            <li><label><input type="checkbox" data-key="r4"><span>보증금 반환·차임 정산, 이사일·전출신고 일정 합의</span></label></li>
+            <li><label><input type="checkbox" data-key="r5"><span>묵시적 갱신 시 새 계약기간(2년) 기준으로 보증보험 재가입 검토</span></label></li>
+          </ul>
+        </div>
+      </div>
+      <p class="hint">체크 표시는 이 기기에만 저장되고 서버로 전송되지 않습니다. <button type="button" class="linkbtn" id="btn-reset-check">체크 초기화</button></p>
+    </section>
+
+    <!-- 5. 기준 -->
+    <section class="panel" id="sec-rules">
+      <div class="panel-head">
+        <span class="step">5</span>
+        <h2>날짜 규칙과 근거</h2>
+        <span class="asof">2026-12-15 확인</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>일정</th><th class="num">계산 규칙</th><th>근거</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>대항력</td><td class="num">인도·전입신고 중 늦은 날 + 1일 0시</td><td>제3조 제1항 · 99다9981</td></tr>
+            <tr><td>우선변제권</td><td class="num">확정일자 ≤ 입주·전입일 → 익일 0시<br>확정일자 &gt; 입주·전입일 → 확정일자 당일</td><td>제3조의2 ② · 97다22393</td></tr>
+            <tr><td>보증보험 본심사</td><td class="num">기산일 + 계약기간 1/2 − 1일</td><td>HUG 전세반환보증</td></tr>
+            <tr><td>HUG 사전한도심사</td><td class="num">계약시작일(잔금일) − 14일</td><td>2026-10-30 시행분</td></tr>
+            <tr><td>갱신 통지 가능 시작</td><td class="num">만기 − 6개월 (말일 보정)</td><td>제6조 ① · 민법 160③</td></tr>
+            <tr><td>갱신 통지 마감</td><td class="num">만기 − 2개월 (말일 보정), 도달 기준</td><td>제6조 ① · 2024가단5084697</td></tr>
+            <tr><td>계약갱신요구권</td><td class="num">통지 마감과 같은 날까지</td><td>제6조의3 ①</td></tr>
+            <tr><td>묵시적 갱신 기간</td><td class="num">만기 다음 날부터 2년</td><td>제6조 ②</td></tr>
+            <tr><td>해지 효력</td><td class="num">도달일 + 1일부터 3개월 만료 → 다음 날 0시</td><td>제6조의2 ② · 민법 157</td></tr>
+            <tr><td>말일 보정</td><td class="num">해당 월에 같은 날짜 없으면 그 달 말일</td><td>민법 제160조 ③</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">법령은 국가법령정보센터 주택임대차보호법(시행 2026. 1. 2., 법률 제21065호)과 민법 제157조·제160조, 대법원 판례, HUG·HF·SGI 상품 안내를 2026년 12월 15일에 확인해 반영했습니다. 보증보험의 하루 단위 계산·심사 기준은 기관 창구 안내가 우선합니다.</p>
+    </section>
+
+    <!-- 6. FAQ -->
+    <section class="panel faq" id="sec-faq">
+      <div class="panel-head">
+        <h2>자주 묻는 질문</h2>
+      </div>
+      <details>
+        <summary>대항력은 언제 생기나요?</summary>
+        <p>주택을 인도받고(열쇠를 넘겨받아 실제로 점유) 전입신고를 마치면 <b>그 다음 날 0시</b>부터 대항력이 생깁니다(제3조 제1항, 대법원 99다9981). 12월 20일에 입주와 전입신고를 함께 했다면 12월 21일 0시입니다. 같은 날 근저당권이 등기되면 임차인보다 근저당권자가 앞서므로, 잔금일 당일 근저당 설정 금지 특약을 넣고 잔금 직전 등기부등본을 다시 확인하세요.</p>
+      </details>
+      <details>
+        <summary>확정일자는 언제 받아야 유리한가요?</summary>
+        <p>입주·전입신고일과 <b>같거나 그 이전</b>이 가장 좋습니다. 그때는 우선변제권이 대항력과 같은 시점(익일 0시)에 생깁니다(97다22393, 98다46938). 전입신고 뒤에 늦게 받으면 우선변제권은 <b>확정일자를 받은 날</b>부터 생기므로 그사이 설정된 근저당보다 배당 순위가 뒤질 수 있습니다. 확정일자가 없으면 대항력만 있고 우선변제권은 생기지 않습니다.</p>
+      </details>
+      <details>
+        <summary>만기 2개월 전 통지는 언제까지 보내야 하나요?</summary>
+        <p>만기일에서 같은 날짜로 2개월을 역산한 날(그 달에 없으면 말일)까지 <b>도달</b>해야 합니다. 만기 2027년 3월 31일 → 1월 31일, 4월 30일 → 2월 28일(윤년 2월 29일), 8월 31일 → 6월 30일입니다. 보낸 날이 아니라 도달한 날 기준이므로 내용증명·문자는 1~2주 여유를 두세요. 임대인은 만기 6개월 전부터 2개월 전까지, 임차인은 2개월 전까지 통지하며, 어느 쪽도 통지하지 않으면 같은 조건으로 2년 묵시적 갱신됩니다(제6조).</p>
+      </details>
+      <details>
+        <summary>묵시적 갱신 뒤에 해지하면 언제 계약이 끝나나요?</summary>
+        <p>임차인은 언제든 해지 통지를 할 수 있고, 임대인이 <b>통지를 받은 날부터 3개월</b>이 지나면 효력이 생깁니다(제6조의2 ②). 초일불산입으로 도달일 다음 날부터 세고, 3개월이 끝나는 날 24시에 종료되어 다음 날 0시에 효력이 발생합니다. 11월 30일 도달 → 기간 만료 2월 말일 24시, 효력 발생 3월 1일입니다.</p>
+      </details>
+      <details>
+        <summary>전세보증보험은 언제까지 가입해야 하나요?</summary>
+        <p>HUG 전세반환보증은 신규 계약이면 <b>잔금지급일과 전입신고일 중 늦은 날</b>부터 계약기간의 1/2이 지나기 전까지입니다. 2년 계약이면 입주 뒤 1년이 되는 날의 전날까지입니다. 갱신 계약은 갱신 계약기간의 1/2 경과 전까지입니다. 심사를 고려해 <b>마감 2주 전</b> 신청을 권합니다. HF 일반전세지킴보증은 전세자금보증 이용자만, SGI 전세금보장신용보험은 24개월 초과 계약이면 12개월 안에 신청합니다.</p>
+      </details>
+      <details>
+        <summary>2026년 10월 30일부터 HUG 제도가 바뀌었나요?</summary>
+        <p>네. 2026년 10월 30일 보증 신청분부터 상품명이 <b>전세반환보증</b>으로 바뀌고 <b>사전한도심사</b>가 도입됐습니다. 사전한도심사는 전세계약 체결일부터 <b>계약시작일 14일 전</b>까지 안심전세앱에서 신청해 잔금 전에 가입 가능 여부를 확인하는 절차입니다. 보증금 일부만 보증하던 방식도 한도 안에서 전세보증금 <b>전액</b>을 보증하는 방식으로 바뀌었습니다.</p>
+      </details>
+      <details>
+        <summary>만기 6개월 전과 2개월 전은 어떻게 계산하나요?</summary>
+        <p>민법 제157조(초일불산입)와 제160조(역에 의한 계산)에 따라 만기일에서 같은 날짜로 역산하고, 그 달에 같은 날짜가 없으면 <b>말일</b>로 맞춥니다. 만기 8월 31일이면 6개월 전 2월 28일(윤년 2월 29일), 2개월 전 6월 30일입니다.</p>
+      </details>
+      <details>
+        <summary>계약갱신요구권은 언제까지 행사해야 하나요?</summary>
+        <p>임대인의 갱신거절 통지 기간과 같은 <b>만기 6개월 전부터 2개월 전까지</b>입니다(제6조의3 ①). 이 기간에 갱신을 요구하면 임대인은 정당한 사유 없이 거절할 수 없고 갱신 기간은 2년입니다. <b>1회</b>만 행사할 수 있고 차임·보증금은 제7조 범위에서 조정될 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>전입신고를 늦게 하면 어떻게 되나요?</summary>
+        <p>대항력은 인도와 전입신고 중 <b>늦은 날</b>의 다음 날 0시에 생기고, HUG 보증보험 기한도 늦은 날부터 셉니다. 잔금일에 전입신고와 확정일자를 함께 처리하는 것이 가장 안전합니다.</p>
+      </details>
+      <details>
+        <summary>입력한 날짜가 저장되거나 전송되나요?</summary>
+        <p>저장되지 않습니다. 모든 계산은 <b>브라우저 안에서만</b> 이루어지고 서버로 전송되지 않습니다. 이름·주민등록번호·주소는 받지 않으며 조건 링크에는 날짜·숫자만 담깁니다. 체크리스트 표시만 기기에 남고, 익명 방문 통계(GA4)만 집계합니다.</p>
+      </details>
+    </section>
+
+    <section class="panel privacy" id="sec-privacy">
+      <h2>개인정보</h2>
+      <p>입력한 날짜·금액은 기기 안에서만 계산되며 서버로 전송되지 않습니다 · 익명 방문 통계(GA4)만 집계. 이름·주민등록번호·주소는 받지 않으며, 공유 링크에는 날짜와 숫자만 담깁니다. 캘린더 파일(.ics)도 브라우저에서 만들어 바로 내려받습니다.</p>
+    </section>
+  </main>
+
+  <!-- 도구 링크 -->
+  <nav class="tool-links" aria-label="같은 곳에서 만든 도구">
+    <a class="tool-link" href="./" aria-current="page">
+      <span class="tl-tag">주거·계약</span>
+      <b>전세플랜</b>
+      <small>전세 D-day·확정일자·갱신 통지</small>
+    </a>
+    <a class="tool-link" href="https://jkjh4214-art.github.io/rent-plan/">
+      <span class="tl-tag">월세</span>
+      <b>월세플랜</b>
+      <small>월세 세액공제 vs 현금영수증</small>
+    </a>
+    <a class="tool-link" href="https://jkjh4214-art.github.io/yearend-card/">
+      <span class="tl-tag">연말정산</span>
+      <b>카드플랜</b>
+      <small>25% 문턱·12월 카드 배분</small>
+    </a>
+    <a class="tool-link" href="https://jkjh4214-art.github.io/pension-plan/">
+      <span class="tl-tag">연금·절세</span>
+      <b>연금플랜</b>
+      <small>연금저축·IRP·ISA 세액공제</small>
+    </a>
+    <a class="tool-link" href="https://jkjh4214-art.github.io/health-plan/">
+      <span class="tl-tag">건강보험</span>
+      <b>건보플랜</b>
+      <small>피부양자 탈락·지역가입자</small>
+    </a>
+    <a class="tool-link" href="https://jkjh4214-art.github.io/checkupplan/">
+      <span class="tl-tag">건강검진</span>
+      <b>검진플랜</b>
+      <small>가족 5년 검진 캘린더</small>
+    </a>
+    <a class="tool-link" href="https://jkjh4214-art.github.io/leaveplan/">
+      <span class="tl-tag">육아휴직</span>
+      <b>리브플랜</b>
+      <small>육아휴직 급여·6+6 계산</small>
+    </a>
+    <a class="tool-link" href="https://jkjh4214-art.github.io/parking-compare/">
+      <span class="tl-tag">금리</span>
+      <b>금리플랜</b>
+      <small>파킹통장·예적금 세후 비교</small>
+    </a>
+  </nav>
+
+  <footer>
+    <p><a href="https://jkjh4214-art.github.io/">도구 모음</a> · <a href="./">전세플랜</a> · <a href="https://jkjh4214-art.github.io/rent-plan/">월세플랜</a> · <a href="https://jkjh4214-art.github.io/yearend-card/">카드플랜</a> · <a href="https://jkjh4214-art.github.io/pension-plan/">연금플랜</a> · <a href="https://jkjh4214-art.github.io/health-plan/">건보플랜</a> · <a href="https://jkjh4214-art.github.io/checkupplan/">검진플랜</a> · <a href="https://jkjh4214-art.github.io/leaveplan/">리브플랜</a> · <a href="https://jkjh4214-art.github.io/kidsbenefit/">아이플랜</a> · <a href="https://jkjh4214-art.github.io/parking-compare/">금리플랜</a> · <a href="https://jkjh4214-art.github.io/privacy-ledger/">내 폰만 가계부</a></p>
+    <p class="fine">전세플랜은 정보 제공용 날짜 계산기입니다. 주택임대차보호법(시행 2026. 1. 2., 법률 제21065호) 제3조·제3조의2·제4조·제6조·제6조의2·제6조의3, 민법 제157조·제160조, 대법원 97다22393·98다46938·99다9981, 서울중앙지법 2024가단5084697, HUG·HF·SGI 상품 안내(2026-12-15 확인)를 기준으로 하며 법적 효력이 없습니다. 구체적인 사건은 계약서·등기부등본·주민등록 기록에 따라 결론이 달라질 수 있으니, 분쟁이 걱정되면 법률구조공단(132)이나 변호사 상담을 받으세요. © 2026 LeasePlan</p>
+  </footer>
+</div>
+
+<script src="engine.js?v=20261215a"></script>
+<script src="app.js?v=20261215a"></script>
+</body>
+</html>
