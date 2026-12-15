@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>전세플랜 390px 레이아웃 검증</title>
+<style>
+  body { margin: 0; background: #d7dde5; font: 13px/1.5 system-ui, sans-serif; }
+  .bar { padding: 8px 12px; background: #1d3350; color: #fff; }
+  #f { width: 390px; height: 900px; border: 0; display: block; margin: 12px auto; background: #fff; }
+  #out { margin: 12px; padding: 10px; background: #fff; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div class="bar">전세플랜 · iframe 390px (휴대폰 폭) 레이아웃·가로 넘침 검증</div>
+<iframe id="f" src="./"></iframe>
+<pre id="out">측정 중…</pre>
+<script>
+(function () {
+  function scrollsX(el) {
+    var s = window.getComputedStyle(el);
+    return (s.overflowX === 'auto' || s.overflowX === 'scroll');
+  }
+  function run() {
+    var f = document.getElementById('f');
+    var out = document.getElementById('out');
+    try {
+      var d = f.contentDocument;
+      var w = d.documentElement;
+      var vw = w.clientWidth;
+      var real = [];
+      var contained = 0;
+      var nodes = d.querySelectorAll('body *');
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE') continue;
+        var r = el.getBoundingClientRect();
+        if (r.width === 0 && r.height === 0) continue;
+        if (r.right > vw + 0.5 || r.left < -0.5) {
+          var p = el.parentElement, inside = false;
+          while (p) {
+            if (scrollsX(p) && p.clientWidth + 1 < p.scrollWidth) { inside = true; break; }
+            p = p.parentElement;
+          }
+          if (inside) contained++;
+          else real.push(el.tagName.toLowerCase() + (el.className ? '.' + String(el.className).split(' ')[0] : '') +
+            ' left=' + Math.round(r.left) + ' right=' + Math.round(r.right));
+        }
+      }
+      var docOverflow = w.scrollWidth - vw;
+      var items = d.querySelectorAll('.tl-item').length;
+      var bodyText = d.body.innerText || '';
+      var bad = (bodyText.indexOf('undefined') >= 0 ? 'undefined ' : '') + (bodyText.indexOf('NaN') >= 0 ? 'NaN' : '');
+      var txt = 'viewport=' + vw + ' scrollWidth=' + w.scrollWidth +
+        ' 문서 가로 넘침=' + docOverflow + 'px' +
+        ' | 스크롤 컨테이너 안(정상)=' + contained + ' | 실제 넘침=' + real.length +
+        ' | 타임라인 항목=' + items + ' | 잘못된 표시=' + (bad || '없음');
+      out.textContent = txt + (real.length ? '\n' + real.slice(0, 15).join('\n') : '\n가로 넘침 없음 (표만 컨테이너 안에서 가로 스크롤)');
+      document.title = '390px ' + txt;
+    } catch (e) {
+      out.textContent = '측정 실패: ' + e.message;
+    }
+  }
+  document.getElementById('f').addEventListener('load', function () {
+    setTimeout(run, 1200);
+  });
+})();
+</script>
+</body>
+</html>
